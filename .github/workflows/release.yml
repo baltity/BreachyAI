@@ -26,8 +26,8 @@ jobs:
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.3.0
-          name: BreachyAI Desktop v0.3.0
+          tag_name: v0.3.1
+          name: BreachyAI Desktop v0.3.1
           target_commitish: ${{ github.sha }}
           make_latest: true
           overwrite_files: true
