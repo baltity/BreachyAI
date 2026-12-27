@@ -18,12 +18,10 @@ fn main() -> wry::Result<()> {
         .build(&event_loop)
         .expect("Could not create BreachyAI window");
 
-    // Load the real BreachyAI web app instead of maintaining a second,
-    // visually different desktop implementation. Login, chats, folders,
-    // themes, model selection and uploads are handled by the same app.
+    // Use the real web app so desktop and browser share the exact same UI,
+    // login, account, chats, folders, themes, model selector and uploads.
     let _webview = WebViewBuilder::new()
-        .with_url(APP_URL)?
-        .with_devtools(false)
+        .with_url(APP_URL)
         .build(&window)?;
 
     event_loop.run(move |event, _, control_flow| {
