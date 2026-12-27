@@ -9,7 +9,7 @@ const VERSION: &str = env!("CARGO_PKG_VERSION");
 #[derive(Clone)] struct Message { role: String, content: String }
 #[derive(Deserialize)] struct Tags { models: Vec<Model> }
 #[derive(Deserialize)] struct Model { name: String }
-#[derive(Serialize, Clone)] struct ApiMessage { role: String, content: String }
+#[derive(Serialize, Deserialize, Clone)] struct ApiMessage { role: String, content: String }
 #[derive(Serialize)] struct ChatRequest<'a> { model: &'a str, messages: &'a [ApiMessage], stream: bool }
 #[derive(Deserialize)] struct ChatResponse { message: Option<ApiMessage>, error: Option<String> }
 
