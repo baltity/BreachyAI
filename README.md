@@ -1,17 +1,25 @@
 # BreachyAI Desktop
 
-Windows desktop client written in Rust. AI requests currently use local Ollama at localhost:11434.
+BreachyAI Desktop is a Windows desktop window for the real BreachyAI web app at
+https://ai.craby.site/chat.
+
+It deliberately uses the same web frontend rather than a separate native
+redesign. This keeps the desktop interface, login, account, chat history,
+folders, folder instructions, themes, model selector and supported file
+attachments in sync with the website.
 
 ## Build
-Install Rust from https://rustup.rs/ and Ollama from https://ollama.com/download. Run build-windows.bat or cargo build --release. Output: target/release/breachyai-desktop.exe.
 
-## Automatic updater
-The app checks the latest public GitHub Release on startup. When a newer version is available, use **Download & install**. The app downloads the release asset and launches a small Windows script to replace the executable after the app closes, then restarts it.
+1. Install Rust from https://rustup.rs/.
+2. Run `build-windows.bat`.
+3. The executable is created at `target/release/breachyai-desktop.exe`.
 
-To publish an update:
-1. Increase the version in Cargo.toml.
-2. Commit and push the changes to main.
-3. Create a tag matching that version, e.g. git tag v0.1.1 && git push origin v0.1.1.
-4. GitHub Actions builds the Windows executable and attaches breachyai-desktop.exe to the GitHub Release.
+The app requires an internet connection and uses the existing BreachyAI
+Cloudflare service for authentication, chat storage and AI inference.
 
-Model presets: Lite qwen2.5:1.5b, Bite llama3.2:3b, Hearchy qwen2.5:7b. This MVP does not yet include BreachyAI account login or cloud chat synchronization.
+## Phone access
+
+The phone can use the same account and chats by opening
+https://ai.craby.site/chat in its browser. This release does not yet turn the
+Windows computer into a local-network server; the website remains the shared
+service.
