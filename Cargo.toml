@@ -1,8 +1,9 @@
 [package]
 name = "breachyai-desktop"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 
 [dependencies]
 tao = "0.34"
 wry = "0.53"
+self_update = { version = "0.42", features = ["archive-zip"] }
